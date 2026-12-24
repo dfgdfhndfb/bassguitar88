@@ -1,33 +1,21 @@
 # Bass Guitar Apocalypse
 
-A gameplay mod for **The Binding of Isaac: Repentance+**.
+Prototype mod for The Binding of Isaac: Repentance+.
 
-## Core items
-
-- **Bass Guitar** — intended to become Isaac's main attack. The current prototype still modifies normal tears; a full tear/weapon replacement is not implemented yet.
-- **Tuning Comic** — opens the tuning prototype and stores per-string tuning data. Interactive tuning controls are still being built.
-- **Bass Amp** — releases a circular bass shockwave. Its reach and damage scale with the average and lowest string frequencies; lower tuning produces a stronger pulse. Enemies are damaged once as the expanding ring crosses them, while the game's native shockwave effect provides the outward knockback.
-
-## Item graphics
-
-The three collectible icons are in `gfx/items/collectibles/` and are referenced by `content/items.xml`. They are 32x32 transparent PNGs.
+## Items
+- Bass Guitar: changes fired tears into larger, stronger, piercing cyan bass shots. Damage and projectile size scale with the current bass tuning.
+- Tuning Comic: unlimited-use active item. Press it to open/close the tuning screen. UP/DOWN selects one of the four strings; LEFT/RIGHT lowers or raises that string by one semitone. Frequencies and note names update immediately.
+- Bass Amp: six-charge active item. Creates a custom concentric bass pulse, damages each enemy once as the ring passes, and pushes enemies outward. Lower tuning increases its reach and damage.
 
 ## Installation
+Download the ZIP from GitHub and put the extracted bassguitar88 folder inside the game's mods directory. Enable the mod and restart the game.
 
-1. Open the Steam installation folder for The Binding of Isaac: Repentance+.
-2. Open its `mods` directory.
-3. Copy this repository folder into `mods` (or clone it there).
-4. Enable **Bass Guitar Apocalypse** in the in-game Mods menu.
-5. Restart the game if prompted.
+## Files
+- content/items.xml: custom item definitions and sprite paths.
+- gfx/items/collectibles/: item pedestal/inventory sprites.
+- gfx/effects/: custom bass pulse art and animation.
+- main.lua: callbacks, tuning comic input and rendering.
+- scripts/: guitar, tuning and amp logic.
 
-## Structure
-
-- `main.lua` — mod entry point and callbacks.
-- `content/items.xml` — custom collectible definitions and graphics.
-- `content/itempools.xml` — item pool registration.
-- `gfx/items/collectibles/` — collectible sprites.
-- `scripts/` — tuning model, guitar projectile logic, and Bass Amp shockwave logic.
-
-## Development status
-
-This is still an early prototype. The Bass Amp's radial damage logic and first-pass item icons are now present, but the effect has not yet been tested in-game. The native shockwave visual/knockback, item pedestal rendering, and charge behavior still need a live Repentance+ test. The custom tuning UI, original animations and sounds, death-portrait art, and full Bass Guitar attack replacement are not complete.
+## Test status
+This implementation pass has not yet been launched inside the user's Repentance+ installation. The custom ANM2 pulse sprite and Lua API behaviour must be verified in-game. If an API or rendering issue appears, capture log.txt from the mod/game folder.

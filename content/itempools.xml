@@ -1,0 +1,7 @@
+<ItemPools>
+  <Pool Name="treasure">
+    <Item Name="Bass Guitar" Weight="1" DecreaseBy="1" RemoveOn="0.1" />
+    <Item Name="Tuning Comic" Weight="0.7" DecreaseBy="1" RemoveOn="0.1" />
+    <Item Name="Bass Amp" Weight="0.7" DecreaseBy="1" RemoveOn="0.1" />
+  </Pool>
+</ItemPools>

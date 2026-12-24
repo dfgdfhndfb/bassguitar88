@@ -1,5 +1,5 @@
-<items gfxroot="gfx/items/" version="1">
-  <passive id="1" name="Bass Guitar" gfx="bass_guitar.png" description="Your low end becomes your weapon" quality="3" cache="damage firedelay tearcolor" />
+<items gfxroot="gfx/items/collectibles/" version="1">
+  <passive id="1" name="Bass Guitar" gfx="bass_guitar.png" description="Your shots become powerful bass notes" quality="3" cache="damage firedelay tearcolor" />
   <active id="2" name="Tuning Comic" gfx="tuning_comic.png" description="Tune every string. Find your sound." quality="2" maxcharges="0" chargetype="normal" />
-  <active id="3" name="Bass Amp" gfx="bass_amp.png" description="Unleash a bass shockwave. Lower tuning hits harder." quality="3" maxcharges="6" chargetype="normal" />
+  <active id="3" name="Bass Amp" gfx="bass_amp.png" description="Release a focused bass pulse. Low tuning hits harder." quality="3" maxcharges="6" chargetype="normal" />
 </items>

@@ -58,7 +58,7 @@ mod:AddCallback(ModCallbacks.MC_POST_PLAYER_UPDATE, mod.OnPlayerUpdate)
 function mod:OnAmpUsed(item, rng, player)
     if item ~= mod.BassAmp then return end
     Amp.Use(mod, player, Tuning)
-    return true
+    return { Discharge = true, Remove = false, ShowAnim = true }
 end
 mod:AddCallback(ModCallbacks.MC_USE_ITEM, mod.OnAmpUsed, mod.BassAmp)
 

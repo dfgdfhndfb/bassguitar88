@@ -2,15 +2,15 @@
 
 A gameplay mod for **The Binding of Isaac: Repentance+**.
 
-## Core concept
+## Core items
 
-- **Bass Guitar** — becomes Isaac's primary attack after pickup. His tear shots are converted into bass-driven projectiles.
-- **Tuning Comic** — the tuning interface and per-string tuning data model. Supports alternate tunings and low tunings below standard E.
-- **Bass Amp** — an active item that releases a powered bass shockwave, with strength derived from the current tuning.
+- **Bass Guitar** — intended to become Isaac's main attack. The current prototype still modifies normal tears; a full tear/weapon replacement is not implemented yet.
+- **Tuning Comic** — opens the tuning prototype and stores per-string tuning data. Interactive tuning controls are still being built.
+- **Bass Amp** — releases a circular bass shockwave. Its reach and damage scale with the average and lowest string frequencies; lower tuning produces a stronger pulse. Enemies are damaged once as the expanding ring crosses them, while the game's native shockwave effect provides the outward knockback.
 
-## Development status
+## Item graphics
 
-This is the first implementation scaffold. The item definitions and Lua systems are being built in stages. The custom tuning screen, original sprites, animations, sound assets, and final frequency-to-gameplay balance are not complete yet; placeholder visuals are intentional until original assets are added.
+The three collectible icons are in `gfx/items/collectibles/` and are referenced by `content/items.xml`. They are 32x32 transparent PNGs.
 
 ## Installation
 
@@ -22,9 +22,12 @@ This is the first implementation scaffold. The item definitions and Lua systems 
 
 ## Structure
 
-- `main.lua` — mod entry point.
-- `content/items.xml` — custom collectible definitions.
+- `main.lua` — mod entry point and callbacks.
+- `content/items.xml` — custom collectible definitions and graphics.
 - `content/itempools.xml` — item pool registration.
-- `scripts/` — tuning model, guitar weapon logic, and amp logic.
+- `gfx/items/collectibles/` — collectible sprites.
+- `scripts/` — tuning model, guitar projectile logic, and Bass Amp shockwave logic.
 
-Targets the Repentance+ Lua API: https://wofsauge.github.io/IsaacDocs/rep/
+## Development status
+
+This is still an early prototype. The Bass Amp's radial damage logic and first-pass item icons are now present, but the effect has not yet been tested in-game. The native shockwave visual/knockback, item pedestal rendering, and charge behavior still need a live Repentance+ test. The custom tuning UI, original animations and sounds, death-portrait art, and full Bass Guitar attack replacement are not complete.

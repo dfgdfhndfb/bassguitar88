@@ -3,6 +3,7 @@ local mod = RegisterMod("Bass Guitar Apocalypse", 1)
 mod.BassGuitar = Isaac.GetItemIdByName("Bass Guitar")
 mod.TuningComic = Isaac.GetItemIdByName("Tuning Comic")
 mod.BassAmp = Isaac.GetItemIdByName("Bass Amp")
+mod.ActiveBassWaves = {}
 
 local Tuning = include("scripts.tuning")
 local Guitar = include("scripts.guitar")
@@ -39,6 +40,11 @@ function mod:OnAmpUsed(item, rng, player, useFlags, activeSlot)
     return true
 end
 mod:AddCallback(ModCallbacks.MC_USE_ITEM, mod.OnAmpUsed, mod.BassAmp)
+
+function mod:OnUpdate()
+    Amp.Update(mod)
+end
+mod:AddCallback(ModCallbacks.MC_POST_UPDATE, mod.OnUpdate)
 
 function mod:RenderTuningComic()
     local player = Isaac.GetPlayer(0)
